@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskDesk | Project board</title>
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+<header><div class="wrap"><strong><i>✓</i> TaskDesk</strong><span>Personal workspace</span></div></header>
+<main class="wrap">
+<div class="row"><div><small>WORKSPACE / PROJECTS</small><h1>Project board</h1></div><button id="add">＋ New task</button></div>
+<section aria-label="Progress"><div class="row"><b>Overall progress</b><span id="count" aria-live="polite"></span></div><progress id="meter" value="0" max="1"></progress></section>
+<div class="tools"><input type="search" id="search" placeholder="Search tasks…" aria-label="Search tasks"><select id="filter" aria-label="Filter priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+<p id="notice" role="status"></p>
+<div id="board"></div>
+<footer><span id="summary"></span><span id="storage">Browser storage</span></footer>
+</main>
+<dialog>
+<form>
+<h2 id="heading">New task</h2>
+<label>Task title<input id="title" required maxlength="80" pattern=".*\S.*" placeholder="e.g. Review the mobile layout"></label>
+<label>Priority<select id="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+<label>Status<select id="status"><option>To do</option><option>In progress</option><option>Done</option></select></label>
+<div class="row"><button type="button" id="cancel">Cancel</button><button>Save task</button></div>
+</form>
+</dialog>
+<template><article><small></small><h3></h3><select aria-label="Change status"><option>To do</option><option>In progress</option><option>Done</option></select><div class="actions"><button>Edit</button><button>Delete</button></div></article></template>
+<script src="app.js"></script>
+</body></html>
